@@ -1,0 +1,21 @@
+ArremateJá — Projeto COMPLETO (Estrutura de Pastas Pronta + Supabase)
+====================================================================
+
+Este ZIP já está 100% organizado nas pastas corretas (idêntico ao preview):
+- src/ (App.tsx, main.tsx, index.css, components/, data/, lib/, utils/, assets/images/)
+- public/ (supabase-config.js, manifest.webmanifest, guarion.png, ícones, guarion-boas-vindas.wav, assets/aistudio/*.mp4)
+- .github/workflows/deploy-pages.yml (publicação automática nas branches arremateja e main)
+- package.json (com @supabase/supabase-js e esbuild ^0.28.2 compatível com Vite 8)
+- vite.config.ts (base '/arremateja2/' configurada, sem aviso de __dirname)
+
+Como rodar no computador:
+1. Extraia este ZIP em uma pasta.
+2. Abra a pasta no terminal e rode:
+   npm install
+   npm run dev
+3. Abra no Chrome o endereço exibido pelo Vite:
+   http://localhost:5173/arremateja2/
+
+Para gerar a versão de produção:
+   npm run lint
+   npm run build

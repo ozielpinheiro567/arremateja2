@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-brand-green: #008744;
+  --color-brand-green-dark: #006633;
+  --color-brand-green-soft: #e6f5ed;
+  --color-brand-blue: #0b3b8c;
+  --color-brand-blue-dark: #082a66;
+  --color-brand-blue-soft: #e8eef8;
+  --color-brand-gold: #f4b400;
+  --color-brand-gold-soft: #fff6d6;
+  --color-canvas: #f3f5f7;
+  --color-ink: #17202e;
+  --color-ink-muted: #5a6577;
+  --color-line: #e2e7ef;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    overflow-x: hidden;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ===== Aurará — Living White & Gold Brazilian Mythical Bird ===== */
+@keyframes auraraBreath {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes auraraFlyBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(3deg);
+  }
+}
+
+@keyframes wingLeftIdle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes wingRightIdle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes wingLeftFly {
+  0%, 100% {
+    transform: rotate(-28deg) scaleY(1.02);
+  }
+  50% {
+    transform: rotate(22deg) scaleY(0.76);
+  }
+}
+
+@keyframes wingRightFly {
+  0%, 100% {
+    transform: rotate(28deg) scaleY(1.02);
+  }
+  50% {
+    transform: rotate(-22deg) scaleY(0.76);
+  }
+}
+
+@keyframes tailSway {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes eyeBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes sparklePulse {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(230%) skewX(-18deg);
+  }
+}
+
+.aurara-idle-body {
+  animation: auraraBreath 3.2s ease-in-out infinite;
+}
+
+.aurara-fly-body {
+  animation: auraraFlyBob 0.55s ease-in-out infinite;
+}
+
+.aurara-wing-l-idle {
+  transform-box: fill-box;
+  transform-origin: 96% 62%;
+  animation: wingLeftIdle 2.8s ease-in-out infinite;
+}
+
+.aurara-wing-r-idle {
+  transform-box: fill-box;
+  transform-origin: 4% 62%;
+  animation: wingRightIdle 2.8s ease-in-out infinite;
+}
+
+.aurara-wing-l-fly {
+  transform-box: fill-box;
+  transform-origin: 96% 62%;
+  animation: wingLeftFly 0.28s ease-in-out infinite;
+}
+
+.aurara-wing-r-fly {
+  transform-box: fill-box;
+  transform-origin: 4% 62%;
+  animation: wingRightFly 0.28s ease-in-out infinite;
+}
+
+.aurara-tail-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 4%;
+  animation: tailSway 2.6s ease-in-out infinite;
+}
+
+.aurara-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eyeBlink 4.6s ease-in-out infinite;
+}
+
+.aurara-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparklePulse 1.8s ease-in-out infinite;
+}
+
+.aurara-sparkle-delay {
+  animation-delay: 0.9s;
+}
+
+/* Golden aura applied to the photo where Aurará perches */
+.aurara-landed-photo {
+  box-shadow: 0 0 0 3px #f4b400, 0 0 28px rgba(244, 180, 0, 0.72) !important;
+}
+
+.aurara-gold-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 224, 102, 0.44) 0%,
+    rgba(244, 180, 0, 0.22) 52%,
+    rgba(184, 134, 11, 0.4) 100%
+  );
+  border: 2px solid #f4b400;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.aurara-gold-shimmer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 248, 210, 0.65) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: goldShimmer 2.4s ease-out infinite;
+}
+
+/* High-definition mythical guardian living animations */
+@keyframes auraraGuardianFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.02) rotate(0.9deg);
+  }
+}
+
+@keyframes auraraGuardianGlide {
+  0%, 100% {
+    transform: translateY(0px) scale(1.08) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.12) rotate(4deg);
+  }
+}
+
+@keyframes auraraHaloPulse {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes auraraMoteDrift {
+  0%, 100% {
+    opacity: 0.15;
+    transform: translateY(4px) scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.2);
+  }
+}
+
+.aurara-guardian-float {
+  animation: auraraGuardianFloat 3.6s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.aurara-guardian-glide {
+  animation: auraraGuardianGlide 0.65s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.aurara-halo-pulse {
+  animation: auraraHaloPulse 3.4s ease-in-out infinite;
+}
+
+.aurara-mote {
+  animation: auraraMoteDrift 2.6s ease-in-out infinite;
+}
+
+.aurara-mote-2 {
+  animation: auraraMoteDrift 3.1s ease-in-out 0.9s infinite;
+}
+
+.aurara-mote-3 {
+  animation: auraraMoteDrift 2.9s ease-in-out 1.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurara-idle-body,
+  .aurara-fly-body,
+  .aurara-wing-l-idle,
+  .aurara-wing-r-idle,
+  .aurara-wing-l-fly,
+  .aurara-wing-r-fly,
+  .aurara-tail-sway,
+  .aurara-eye,
+  .aurara-sparkle,
+  .aurara-gold-shimmer,
+  .aurara-guardian-float,
+  .aurara-guardian-glide,
+  .aurara-halo-pulse,
+  .aurara-mote,
+  .aurara-mote-2,
+  .aurara-mote-3 {
+    animation: none;
+  }
+}
+
+/* ===== Accessibility: Optional Large Text & Dark Mode (#20) ===== */
+html.large-text {
+  font-size: 112%;
+}
+
+html.dark-mode,
+html.dark-mode body {
+  background-color: #0b1220;
+  color: #edf2f9;
+}
+
+html.dark-mode header,
+html.dark-mode nav.fixed,
+html.dark-mode .fixed.bottom-0 {
+  background-color: rgba(16, 26, 46, 0.96) !important;
+  border-color: #243350 !important;
+}
+
+html.dark-mode .bg-white,
+html.dark-mode .bg-white\/95 {
+  background-color: #132039 !important;
+  color: #edf2f9 !important;
+}
+
+html.dark-mode .bg-\[\#f3f5f7\],
+html.dark-mode .bg-\[\#f8fafc\] {
+  background-color: #0f192d !important;
+}
+
+html.dark-mode .bg-\[\#e8eef8\] {
+  background-color: #1b2c4d !important;
+}
+
+html.dark-mode .bg-\[\#fff9e6\],
+html.dark-mode .bg-\[\#fff6d6\] {
+  background-color: #2b2410 !important;
+}
+
+html.dark-mode .border-\[\#e2e7ef\],
+html.dark-mode .border-\[\#eef1f5\],
+html.dark-mode .border-\[\#f0f3f7\] {
+  border-color: #243350 !important;
+}
+
+html.dark-mode .text-\[\#17202e\],
+html.dark-mode .text-\[\#394558\] {
+  color: #e6edf8 !important;
+}
+
+html.dark-mode .text-\[\#5a6577\] {
+  color: #a7b4c9 !important;
+}
+
+html.dark-mode .text-\[\#0b3b8c\] {
+  color: #7ab0ff !important;
+}
+
+html.dark-mode .text-\[\#008744\],
+html.dark-mode .text-\[\#006633\] {
+  color: #3fe08f !important;
+}
+
+html.dark-mode input,
+html.dark-mode select,
+html.dark-mode textarea {
+  background-color: #0d1628 !important;
+  color: #edf2f9 !important;
+  border-color: #2d4063 !important;
+}
